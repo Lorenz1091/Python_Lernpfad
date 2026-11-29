@@ -59,7 +59,6 @@ textarea.stdin{min-height:72px;height:72px;background:var(--bg);color:var(--ink)
 .lesson-meta{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0}
 .pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:4px 9px;color:var(--muted);font-size:12px}
 .card .lead{color:var(--muted);font-size:14px;margin:0 0 8px}
-.feedback-title{font-weight:700;margin-bottom:5px}
 .achievement{padding:10px 12px;border:1px solid var(--line);background:var(--bg);border-radius:10px;margin-top:8px}
 #path button{width:100%}
 #path button .num{color:var(--muted);font-variant-numeric:tabular-nums}
@@ -68,7 +67,6 @@ textarea.stdin{min-height:72px;height:72px;background:var(--bg);color:var(--ink)
 button:focus-visible,textarea:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 #path button:disabled{opacity:.55}
 @media(max-width:760px){.gamification{width:100%}.progress-area{width:100%}#path button{width:auto}}
-
 </style>
 </head>
 <body>
@@ -112,21 +110,21 @@ task:"Gib die Zahlen von 1 bis 5 aus, jede in einer eigenen Zeile.",start:"",
 tests:[{out:"1\n2\n3\n4\n5"}],need:[{re:/\bfor\b/,msg:"Benutze eine for-Schleife."}],ban:[],
 hints:["range(1, 6) liefert 1 bis 5.","Der Schleifenkörper ist eingerückt.","for i in range(1, 6):\n    print(i)"],sol:"for i in range(1, 6):\n    print(i)"},
 {t:"Summe (while-Schleife)",usesInput:true,h:`<p>Eine <code>while</code>-Schleife läuft so lange, wie eine Bedingung wahr ist. Sie eignet sich besonders gut, wenn man einen Zähler schrittweise erhöht und dabei ein Ergebnis in einer Variable aufsammelt.</p><pre>s = 0\ni = 1\nwhile i <= 3:\n    s = s + i\n    i = i + 1\nprint(s)   # 6</pre>`,
-task:"Lies eine Zahl n ein. Berechne die Summe 1 + 2 + … + n mit einer <code>while</code>-Schleife und gib sie aus.",start:"",
+task:"Lies eine Zahl n ein. Berechne die Summe 1 + 2 + … + n mit einer while-Schleife und gib sie aus.",start:"",
 tests:[{inp:["4"],out:"10"},{inp:["10"],out:"55"},{inp:["1"],out:"1"}],need:[{re:/\binput\s*\(/,msg:"Lies die Zahl n mit int(input()) ein."},{re:/\bwhile\b/,msg:"Benutze eine while-Schleife."}],ban:[],
 hints:["Lies zuerst n ein: n = int(input())","Starte mit summe = 0 und einem Zähler i = 1.","Die Schleife läuft, solange i <= n gilt. Vergiss nicht, i in der Schleife um 1 zu erhöhen (i = i + 1).","summe = summe + i\ni = i + 1"],sol:"n = int(input())\nsumme = 0\ni = 1\nwhile i <= n:\n    summe = summe + i\n    i = i + 1\nprint(summe)"},
-{t:"Listen",h:`<p>Eine Liste hält mehrere Werte. <code>append()</code> hängt etwas an, <code>len()</code> zählt die Elemente, <code>liste[-1]</code> ist das letzte Element.</p><pre>z = [1, 2]\nz.append(3)\nprint(len(z))   # 3</pre>`,
+{t:"Listen",h:`<p>Eine Liste hält mehrere Werte. <code>append()</code> hängt etwas an, <code>len()</code> zählt die Elemente, <code>liste[-1]</code> ist das letzte Element.</p><p>Achtung: Indizes starten bei <code>0</code>! Hat eine Liste 6 Elemente, ist <code>len(liste)</code> gleich <code>6</code> – <code>liste[len(liste)]</code> führt deshalb zu einem <code>IndexError</code>. Das letzte Element steht bei <code>liste[len(liste) - 1]</code> oder <code>liste[-1]</code>.</p><pre>z = [1, 2]\nz.append(3)\nprint(len(z))        # 3\nprint(z[len(z) - 1]) # 3</pre>`,
 task:"Füge der Liste die Zahl 10 hinzu. Gib dann die Länge der Liste und danach ihr letztes Element aus (je eine Zeile).",start:"zahlen = [3, 8, 1, 9, 4]\n",
 tests:[{out:"6\n10"}],need:[{re:/append\s*\(/,msg:"Benutze append()."}],ban:[],
-hints:["zahlen.append(10)","Die Länge erhältst du mit len(zahlen).","Das letzte Element ist zahlen[-1]."],sol:"zahlen = [3, 8, 1, 9, 4]\nzahlen.append(10)\nprint(len(zahlen))\nprint(zahlen[-1])"},
+hints:["zahlen.append(10)","Die Länge erhältst du mit len(zahlen).","Nutze zahlen[-1] oder zahlen[len(zahlen) - 1] – nicht zahlen[len(zahlen)]."],sol:"zahlen = [3, 8, 1, 9, 4]\nzahlen.append(10)\nprint(len(zahlen))\nprint(zahlen[len(zahlen) - 1])"},
 {t:"Funktionen",h:`<p>Eine Funktion wird mit <code>def</code> definiert und gibt mit <code>return</code> ein Ergebnis zurück. Das Programm testet sie anschließend mit eigenen Werten.</p><pre>def doppelt(n):\n    return n * 2</pre>`,
-task:"Schreibe eine Funktion quadrat(n), die n mal n zurückgibt.",start:"def quadrat(n):\n    # dein Code\n",
+task:"Schreibe selbst eine Funktion quadrat(n), die n mal n zurückgibt.",start:"",
 tests:[{call:"print(quadrat(3))",out:"9",d:"quadrat(3)"},{call:"print(quadrat(-4))",out:"16",d:"quadrat(-4)"},{call:"print(quadrat(0))",out:"0",d:"quadrat(0)"}],need:[{re:/def\s+quadrat\s*\(/,msg:"Die Funktion muss quadrat heißen."}],ban:[],
-hints:["Die Funktion braucht ein return.","return n * n","Prüfe die Einrückung der return-Zeile."],sol:"def quadrat(n):\n    return n * n"},
-{t:"Listen & Funktionen",h:`<p>Funktionen können Listen als Parameter bekommen und sie mit einer Schleife durchgehen.</p><pre>def anzahl_positiv(liste):\n    c = 0\n    for x in liste:\n        if x > 0:\n            c = c + 1\n    return c</pre>`,
-task:"Schreibe maximum(liste), die die größte Zahl der Liste zurückgibt. Die eingebaute Funktion max() ist verboten.",start:"def maximum(liste):\n    # dein Code\n",
-tests:[{call:"print(maximum([3, 8, 1]))",out:"8",d:"maximum([3, 8, 1])"},{call:"print(maximum([-5, -2, -9]))",out:"-2",d:"maximum([-5, -2, -9])"},{call:"print(maximum([7]))",out:"7",d:"maximum([7])"}],need:[{re:/def\s+maximum/,msg:"Die Funktion muss maximum heißen."}],ban:[{re:/\bmax\s*\(/,msg:"Die Funktion max() ist hier nicht erlaubt."}],
-hints:["Merke dir das bisher größte Element in einer Variable.","Starte mit dem ersten Element: liste[0].","Gehe mit for x in liste: durch und ersetze, wenn x größer ist."],sol:"def maximum(liste):\n    gr = liste[0]\n    for x in liste:\n        if x > gr:\n            gr = x\n    return gr"},
+hints:["Beginne mit: def quadrat(n):","Die Funktion braucht ein return.","return n * n"],sol:"def quadrat(n):\n    return n * n"},
+{t:"Listen & Funktionen",h:`<p>Eine Funktion kann eine Liste durchgehen und mit einer Zählervariable zählen, wie viele Werte eine Bedingung erfüllen.</p><pre>def zaehle_gerade(liste):\n    anzahl = 0\n    for x in liste:\n        if x % 2 == 0:\n            anzahl = anzahl + 1\n    return anzahl</pre>`,
+task:"Schreibe selbst die Funktion groesser_als_fuenf(liste), die zählt, wie viele Zahlen in liste größer als 5 (x > 5) sind, und diese Anzahl mit return zurückgibt.",start:"",
+tests:[{call:"print(groesser_als_fuenf([3, 8, 1, 9, 4]))",out:"2",d:"groesser_als_fuenf([3, 8, 1, 9, 4])"},{call:"print(groesser_als_fuenf([2, 5, 1]))",out:"0",d:"groesser_als_fuenf([2, 5, 1])"},{call:"print(groesser_als_fuenf([6, 7, 8]))",out:"3",d:"groesser_als_fuenf([6, 7, 8])"}],need:[{re:/def\s+groesser_als_fuenf\s*\(/,msg:"Die Funktion muss groesser_als_fuenf heißen."}],ban:[],
+hints:["Starte mit anzahl = 0 und gehe mit for x in liste: durch.","Prüfe mit if x > 5: und erhöhe anzahl um 1.","Gib am Ende mit return anzahl zurück."],sol:"def groesser_als_fuenf(liste):\n    anzahl = 0\n    for x in liste:\n        if x > 5:\n            anzahl = anzahl + 1\n    return anzahl"},
 {t:"Abschluss",h:`<p>Zum Schluss ein Klassiker. Kombiniere Verzweigungen, Rest-Rechnung und Funktionen. Prüfe zuerst den speziellsten Fall.</p>`,
 task:"Schreibe fizzbuzz(n). Sie gibt „FizzBuzz“ zurück, wenn n durch 15 teilbar ist, „Fizz“ bei Teilbarkeit durch 3, „Buzz“ bei 5, sonst die Zahl als Text (str(n)).",start:"def fizzbuzz(n):\n    # dein Code\n",
 tests:[{call:"print(fizzbuzz(15))",out:"FizzBuzz",d:"fizzbuzz(15)"},{call:"print(fizzbuzz(9))",out:"Fizz",d:"fizzbuzz(9)"},{call:"print(fizzbuzz(10))",out:"Buzz",d:"fizzbuzz(10)"},{call:"print(fizzbuzz(7))",out:"7",d:"fizzbuzz(7)"}],need:[{re:/def\s+fizzbuzz/,msg:"Die Funktion muss fizzbuzz heißen."}],ban:[],
@@ -136,7 +134,7 @@ const SRC=[["https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt.min.js","http
 const ld=u=>new Promise(r=>{const s=document.createElement("script");s.src=u;s.onload=()=>r(true);s.onerror=()=>r(false);document.head.appendChild(s)});
 let skp=null;
 function ensure(){if(!skp)skp=(async()=>{if(window.Sk&&Sk.builtinFiles)return true;for(const [a,b] of SRC){if(await ld(a)&&await ld(b)&&window.Sk&&Sk.builtinFiles)return true}return false})().then(ok=>{if(!ok)skp=null;return ok});return skp}
-let cur=0,D={code:{},done:{},xp:0,awards:[]},hn={},fails={};
+let cur=0,D={code:{},stdin:{},done:{},xp:0,awards:[]},hn={},fails={};
 try{
   const saved=JSON.parse(localStorage.getItem("pylp")||"{}");
   if(saved&&typeof saved==="object"){
@@ -159,7 +157,7 @@ const rd=x=>{if(!Sk.builtinFiles||!Sk.builtinFiles.files[x])throw"File not found
 async function run(code,inp){let out="";Sk.configure({output:t=>{out+=t},read:rd,inputfun:()=>inp&&inp.length?inp.shift():"",inputfunTakesPrompt:false,__future__:Sk.python3,execLimit:4000});
 try{await Sk.misceval.asyncToPromise(()=>Sk.importMainWithBody("<stdin>",false,code,true));return{out}}catch(e){return{out,err:e.toString()}}}
 const norm=s=>s.replace(/\r/g,"").split("\n").map(l=>l.trimEnd()).join("\n").trim();
-function explain(e){const m=[["IndentationError","Einrückungsfehler: Prüfe, ob jeder Block mit 4 Leerzeichen eingerückt ist und nach einem Doppelpunkt etwas folgt."],["SyntaxError","Syntaxfehler: Python versteht eine Zeile nicht. Prüfe Doppelpunkte, Klammern und Anführungszeichen."],["NameError","Ein Name ist unbekannt. Hast du dich vertippt oder die Variable noch nicht angelegt?"],["TypeError","Typfehler: Du verbindest oder rechnest mit Werten, die nicht zusammenpassen (z. B. Text und Zahl)."],["ValueError","Der Wert hat das falsche Format, z. B. int() auf Text, der keine Zahl ist."],["ZeroDivisionError","Du teilst durch null."],["IndexError","Der Index liegt außerhalb der Liste."],["TimeLimitError","Das Programm läuft zu lange. Gibt es eine Endlosschleife?"]];
+function explain(e){const m=[["IndentationError","Einrückungsfehler: Prüfe, ob jeder Block mit 4 Leerzeichen eingerückt ist und nach einem Doppelpunkt etwas folgt."],["SyntaxError","Syntaxfehler: Python versteht eine Zeile nicht. Prüfe Doppelpunkte, Klammern und Anführungszeichen."],["NameError","Ein Name ist unbekannt. Hast du dich vertippt oder die Variable noch nicht angelegt?"],["TypeError","Typfehler: Du verbindest oder rechnest mit Werten, die nicht zusammenpassen (z. B. Text und Zahl)."],["ValueError","Der Wert hat das falsche Format, z. B. int() auf Text, der keine Zahl ist."],["ZeroDivisionError","Du teilst durch null."],["IndexError","Der Index liegt außerhalb der Liste (z. B. liste[len(liste)] statt liste[len(liste) - 1])."],["TimeLimitError","Das Programm läuft zu lange. Gibt es eine Endlosschleife?"]];
 for(const [k,v] of m)if(e.includes(k))return v+"\n("+e+")";return e}
 function stats(){
   const n=Object.keys(D.done).filter(k=>D.done[k]).length;
@@ -215,7 +213,6 @@ $("#hint").onclick=()=>{hn[cur]=Math.min(3,hn[cur]+1);showHints()};
 $("#rst").onclick=()=>{ed.value=s.start;if(stdin)stdin.value="";D.code[cur]=s.start;if(D.stdin)D.stdin[cur]="";save();$("#out").innerHTML="";const hb=$("#hbox");if(hb)hb.remove();};
 $("#pv").onclick=()=>{cur--;render();scrollTo(0,0)};$("#nx").onclick=()=>{cur++;render();scrollTo(0,0)};
 path();stats()}
-let hbox="";
 function showHints(){const s=S[cur];let h="";for(let i=0;i<hn[cur];i++)h+=`<div class="note"><b>Tipp ${i+1}:</b> <span style="white-space:pre-wrap">${esc(s.hints[i])}</span></div>`;
 if(fails[cur]>=3||hn[cur]>=3)h+=`<div class="row"><button class="btn alt" id="sol">Musterlösung ansehen</button></div><div id="solbox"></div>`;
 let b=$("#hbox");if(!b){b=document.createElement("div");b.id="hbox";$("#out").after(b)}b.innerHTML=h;const so=$("#sol");if(so)so.onclick=()=>{$("#solbox").innerHTML=`<pre>${esc(s.sol)}</pre>`}}
@@ -242,7 +239,7 @@ if(pass)awardForProgress();
 showHints()}
 $("#resetAll").onclick=()=>{
   if(confirm("Möchtest du wirklich deinen gesamten Lernstand, alle Lösungen und XP zurücksetzen?")){
-    D={code:{},done:{},xp:0,awards:[]};hn={};fails={};
+    D={code:{},stdin:{},done:{},xp:0,awards:[]};hn={};fails={};
     try{localStorage.removeItem("pylp")}catch(e){}
     cur=0;render();
   }
